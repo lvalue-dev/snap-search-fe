@@ -1,7 +1,9 @@
 # 🌐 Snap-Search (Front-end)
 > 해외 축구 리그와 팀 정보를 한 번에 탐색할 수 있도록 설계한 데이터 리서치 플랫폼의 프론트엔드 저장소입니다.
 
-[라이브 서비스 바로가기](https://www.toomuchoffside.site/) · [Front-end 저장소](https://github.com/sungjaeahn-kopo/snap-search-fe) · [Back-end 저장소](https://github.com/sungjaeahn-kopo/snap-search)
+> Azure 1년 무료 운영 후 종료 · GitHub 소스 공개
+
+[Front-end 저장소](https://github.com/lvalue-dev/snap-search-fe) · [Back-end 저장소](https://github.com/lvalue-dev/snap-search)
 
 ![Snap-Search Mockup](https://github.com/user-attachments/assets/4047420b-12e1-4152-ab0e-fe0a68249947)
 
@@ -42,8 +44,8 @@ graph LR
   D -.-> G[(ElasticSearch 구축 검토 중)]
 ```
 
-- **Front-end**: Next.js 14(App Router) + React 18, React Query로 서버 상태 관리, MobX로 헤더/스크롤 상태 공유
-- **Back-end**: Spring Boot 5 (배치·스케줄링), MySQL, API-Football 연동, 향후 ElasticSearch 기반 검색 고도화 검토
+- **Front-end**: Next.js 13.2(App Router) + React 18, React Query로 서버 상태 관리, MobX로 헤더/스크롤 상태 공유
+- **Back-end**: Spring Boot 3.4 (배치·스케줄링), MySQL, API-Football 연동, 향후 ElasticSearch 기반 검색 고도화 검토
 - **Infra**: Azure VM, Azure Image Storage, GitHub Actions + Docker로 배포 자동화
 
 ## ✨ 프론트엔드 구현 하이라이트
@@ -131,7 +133,7 @@ snap-search-fe/
 npm install
 
 # 2. 환경 변수 (.env.local 등)
-# NEXT_PUBLIC_API_URL=https://api.toomuchoffside.site (기본값 사용 시 생략 가능)
+# NEXT_PUBLIC_API_URL=http://localhost:8080 (로컬 백엔드 주소, 미설정 시 코드 기본값 사용)
 
 # 3. 개발 서버 실행
 npm run dev
@@ -142,7 +144,7 @@ npm start
 ```
 
 - 백엔드(Spring Boot)는 별도 레포지토리에서 실행해야 API 응답을 정상적으로 받을 수 있습니다.
-- `npm run buildAndTar` + `npm run sendAzure` 스크립트로 서버에 번들을 전송할 수 있습니다.
+- `npm run buildAndTar` + `npm run sendAzure` 스크립트로 서버에 번들을 전송할 수 있습니다. 전송 대상은 `SSH_KEY_PATH`, `DEPLOY_USER`, `DEPLOY_HOST`, `DEPLOY_PATH` 환경 변수로 지정합니다.
 
 ## 🔭 향후 로드맵
 - ElasticSearch를 활용한 고급 검색/필터 기능 고도화 (서버 증설 방안 검토 중)

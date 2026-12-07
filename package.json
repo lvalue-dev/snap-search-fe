@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "buildAndTar": "next build && tar -czf build.tar.gz .next ./package.json ./next.config.js ./tsconfig.json ./public ./.env.production",
-    "sendAZure": "scp -i /c/study/snap-search_key.pem build.tar.gz lvalue@40.82.136.44:/var/www/build",
+    "sendAzure": "scp -i $SSH_KEY_PATH build.tar.gz $DEPLOY_USER@$DEPLOY_HOST:$DEPLOY_PATH",
     "start": "next start",
     "lint": "next lint"
   },
